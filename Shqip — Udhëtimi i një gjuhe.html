@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shqip — Udhëtimi i një gjuhe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--bg:#ece8df;--bg2:#e0dbcf;--ink:#10222c;--mut:#4b5b63;--sea:#0e2f40;--red:#cf1f2e;--card:#f7f4ee;--line:#10222c26;--on-sea:#f1ede4;
+--d:'Bricolage Grotesque','Segoe UI',Arial,sans-serif;--b:'Newsreader',Georgia,'Times New Roman',serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1a23;--bg2:#0f2531;--ink:#ece8df;--mut:#9fb0b8;--sea:#06121a;--card:#102a37;--line:#ece8df26;--red:#ee3b49}}
+:root[data-theme="dark"]{--bg:#0a1a23;--bg2:#0f2531;--ink:#ece8df;--mut:#9fb0b8;--sea:#06121a;--card:#102a37;--line:#ece8df26;--red:#ee3b49}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 var(--b)}
+h1,h2,h3{font-family:var(--d);line-height:1.05;margin:0}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:10px 18px;overflow-x:auto;font:600 15px var(--d)}
+nav b{color:var(--red);margin-right:auto;font-size:20px;white-space:nowrap}
+nav a{text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--red);color:#fff;outline:none}
+.hero{background:var(--sea);color:var(--on-sea);padding:70px 22px 50px;position:relative;overflow:hidden}
+.hero .in{max-width:1000px;margin:auto}
+.hero h1{font-size:clamp(88px,22vw,230px);font-weight:800;letter-spacing:-.04em}
+.hero h1 span{color:var(--red);cursor:pointer;display:inline-block;transition:transform .4s}
+.hero h1 span:hover{transform:rotate(-8deg) scale(1.06)}
+.hero p{max-width:560px;font-size:22px;opacity:.9;margin:14px 0 28px}
+.btn{font:700 16px var(--d);background:var(--red);color:#fff;border:0;border-radius:99px;padding:13px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.g{background:transparent;border:2px solid currentColor}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:40px;font-family:var(--d)}
+.stats div{min-width:110px}.stats b{display:block;font-size:44px}.stats small{opacity:.75;font:16px var(--b)}
+.map{position:absolute;right:-60px;top:20px;width:min(520px,70vw);opacity:.18}
+section{padding:70px 22px}.w{max-width:1000px;margin:auto}
+section h2{font-size:clamp(36px,6vw,64px);margin-bottom:14px;letter-spacing:-.02em}
+.lead{max-width:640px;color:var(--mut);font-size:21px}
+.alt{background:var(--bg2)}
+/* timeline */
+.tl{position:relative;margin-top:40px;padding-left:34px}
+.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--red),var(--sea))}
+.ev{position:relative;margin-bottom:26px;background:var(--card);border:1px solid var(--line);border-radius:6px 22px 6px 22px;padding:20px 24px;display:grid;grid-template-columns:150px 1fr;gap:18px}
+.ev:before{content:"";position:absolute;left:-33px;top:26px;width:15px;height:15px;border-radius:50%;background:var(--red);border:3px solid var(--bg)}
+.ev time{font:800 34px var(--d);color:var(--red);line-height:1}
+.ev h3{font-size:24px;margin-bottom:6px}.ev p{margin:0;color:var(--mut)}
+.ev svg{grid-column:1/-1;width:100%;height:auto;border-radius:6px;margin-top:6px}
+@media(max-width:640px){.ev{grid-template-columns:1fr}}
+/* alphabet */
+.al{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:28px}
+.al button{font:800 30px var(--d);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 0;cursor:pointer}
+.al button.v{background:var(--sea);color:var(--on-sea)}
+.al button.sp{background:var(--red);color:#fff}
+.al button:hover{transform:translateY(-3px)}
+#alinfo{margin-top:18px;min-height:56px;font-size:20px}
+.leg{font:15px var(--d);color:var(--mut);margin-top:10px}
+/* dialects */
+.dia{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.dia>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.dia h3{font-size:28px;color:var(--red)}
+.tab{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.tab button{font:600 16px var(--d);padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tab button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.dw{font:800 40px var(--d)}
+@media(max-width:640px){.dia{grid-template-columns:1fr}}
+/* bars */
+.bar{display:grid;grid-template-columns:130px 1fr 46px;gap:12px;align-items:center;margin:12px 0;font-family:var(--d);font-weight:600}
+.bar i{display:block;height:20px;border-radius:99px;background:var(--red);width:0;transition:width 1.2s}
+.bar em{font-style:normal;color:var(--mut)}
+/* quiz + type */
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:28px}
+.opt{display:block;width:100%;text-align:left;font:19px var(--b);padding:14px 18px;margin:10px 0;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--red)}.opt.ok{background:#1f8a4c;color:#fff;border-color:#1f8a4c}.opt.no{background:var(--red);color:#fff;border-color:var(--red)}
+.pg{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}.pg i{display:block;height:100%;background:var(--red);transition:width .4s}
+.q{font:700 26px/1.2 var(--d)}
+#why{margin:10px 0;color:var(--mut);min-height:30px}
+#txt{font:26px/1.7 var(--b);user-select:none;margin-bottom:14px}
+#txt .c{color:#1f8a4c}#txt .x{color:#fff;background:var(--red);border-radius:3px}#txt .cur{border-left:3px solid var(--red)}
+#inp{width:100%;font:22px var(--b);padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.kb{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.kb button{font:700 20px var(--d);width:50px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+.res{display:flex;gap:30px;flex-wrap:wrap;font-family:var(--d);margin-top:14px}.res b{font-size:38px;display:block;color:var(--red)}
+.pv{font:italic 28px/1.3 var(--b);border-left:5px solid var(--red);padding-left:20px;margin:30px 0 0;max-width:640px}
+footer{background:var(--sea);color:var(--on-sea);text-align:center;padding:50px 22px;font-family:var(--d)}
+footer p{max-width:560px;margin:10px auto;font:18px var(--b);opacity:.85}
+.tg{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.pp{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:28px}
+.pp>div{background:var(--card);border:1px solid var(--line);border-radius:6px 22px 6px 22px;padding:20px}
+.pp b{font:800 22px var(--d);display:block}.pp small{color:var(--red);font:700 15px var(--d)}.pp p{margin:8px 0 0;color:var(--mut);font-size:17px}
+.pp .av{width:54px;height:54px;border-radius:50%;background:var(--sea);color:var(--on-sea);display:grid;place-items:center;font:800 24px var(--d);margin-bottom:10px}
+#srch{width:100%;font:22px var(--b);padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+#dl{margin-top:16px}#dl div{padding:12px 0;border-bottom:1px solid var(--line)}#dl b{font:800 22px var(--d);color:var(--red)}
+.wd{font:800 clamp(44px,9vw,80px) var(--d);color:var(--red)}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:460px}
+.mem button{aspect-ratio:1;font:800 20px var(--d);border-radius:14px;border:0;background:var(--sea);color:var(--on-sea);cursor:pointer}
+.mem button.f{background:var(--card);color:var(--ink);border:2px solid var(--line)}.mem button.m{background:#1f8a4c;color:#fff}
+.lj{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:28px}.lj .box{margin-top:0}
+.lj h3{font-size:26px;margin-bottom:10px}.sc{font:800 44px var(--d);letter-spacing:.15em;color:var(--red)}
+.fin{font:800 clamp(30px,6vw,52px) var(--d);margin-top:26px;letter-spacing:-.01em}
+</style>
+</head>
+<body>
+<nav><b>Shqip</b><a href="#udhetimi">Udhëtimi</a><a href="#alfabeti">Alfabeti</a><a href="#dialektet">Dialektet</a><a href="#fjalet">Fjalët</a><a href="#njerezit">Njerëzit</a><a href="#fjalori">Fjalori</a><a href="#loje">Lojëra</a><a href="#kuizi">Kuizi</a><a href="#shkrim">Shkruaj shpejt</a></nav>
+
+<header class="hero"><svg class="map" viewBox="0 0 200 300" aria-hidden="true"><path fill="currentColor" d="M92 6l30 18 8 30-14 22 10 34-12 22 6 30-22 36-10 50-24 40-26-22-4-46 14-34-10-28 8-34-4-30 18-26 6-40z"/></svg>
+<div class="in"><h1>Shq<span id="e" title="Kliko">ip</span></h1>
+<p>Njëmijë e pesëqind vjet histori në një gjuhë që s’ka asnjë të afërt në botë. Ec nëpër shekuj, mëso shkronjat, luaj kuizin dhe provo sa shpejt shkruan.</p>
+<a class="btn" href="#udhetimi">Fillo udhëtimin</a> <a class="btn g" href="#kuizi">Luaj kuizin</a>
+<div class="stats"><div><b data-n="36">0</b><small>shkronja</small></div><div><b data-n="1462">0</b><small>dokumenti i parë</small></div><div><b data-n="7">0</b><small>zanore</small></div><div><b data-n="2">0</b><small>dialekte: gegë, toskë</small></div></div></div></header>
+
+<section id="udhetimi"><div class="w"><h2>Udhëtimi nëpër shekuj</h2>
+<p class="lead">Shqipja është dega e vetme e saj në familjen indoevropiane. Këto janë stacionet kryesore të rrugës.</p>
+<div class="tl" id="tl"></div></div></section>
+
+<section id="alfabeti" class="alt"><div class="w"><h2>36 shkronjat</h2>
+<p class="lead">Çdo shkronjë ka një tingull, dhe asnjë s’është “e heshtur”. Kliko një shkronjë.</p>
+<div class="al" id="al"></div><div class="leg">Blu = zanore · E kuqe = shkronja vetëm të shqipes · Pjesa tjetër = bashkëtingëllore</div><div id="alinfo"></div></div></section>
+
+<section id="dialektet"><div class="w"><h2>Dy zëra, një gjuhë</h2>
+<p class="lead">Lumi Shkumbin e ndan përafërsisht dialektin gegë në veri nga toskërishtja në jug. Gjuha standarde bazohet te toskërishtja.</p>
+<div class="dia"><div><h3>Gegë</h3><p>Flitet në veri e në Kosovë. Ruan zanoret hundore dhe paskajoren: “me punue”.</p><div class="dw" id="dg"></div></div>
+<div><h3>Toskë</h3><p>Flitet në jug. Ka rotacizëm dhe paskajoren “për të punuar”.</p><div class="dw" id="dt"></div></div></div>
+<div class="tab" id="dtab"></div></div></section>
+
+<section id="fjalet" class="alt"><div class="w"><h2>Nga vijnë fjalët</h2>
+<p class="lead">Shqipja ka marrë borxh nga fqinjët, por thelbi i saj është i vetin. Përafërsisht, sipas studiuesve:</p>
+<div id="bars"></div><p class="leg">Shifrat janë të përafërta dhe ndryshojnë nga një studim te tjetri.</p>
+<p class="pv" id="pv"></p></div></section>
+
+<section id="kuizi"><div class="w"><h2>Kuizi i gjuhës</h2><p class="lead">Tetë pyetje. Zbuloje sa e njeh gjuhën tënde.</p><div class="box" id="quiz"></div></div></section>
+
+<section id="shkrim" class="alt"><div class="w"><h2>Shkruaj shpejt</h2>
+<p class="lead">Praktiko shkrimin me ë dhe ç. Kronometri nis kur shtyp tastin e parë.</p>
+<div class="box"><div class="kb" id="kb"></div><div id="txt"></div>
+<input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Shkruaj këtu" placeholder="Shkruaj fjalinë këtu…">
+<div class="res"><div><b id="wpm">0</b>fjalë në minutë</div><div><b id="acc">100%</b>saktësia</div><div><b id="tm">0s</b>koha</div></div>
+<p style="margin-bottom:0"><button class="btn" id="nx">Fjalia tjetër</button></p></div></div></section>
+
+<section id="njerezit"><div class="w"><h2>Njerëzit që e ruajtën</h2><p class="lead">Pas çdo shkronje qëndron dikush që ka punuar për ta ruajtur.</p><div class="pp" id="pp"></div></div></section>
+<section id="fjalori" class="alt"><div class="w"><h2>Fjalori i vogël</h2><p class="lead">Kërko një fjalë ose shiko fjalën e ditës.</p>
+<div class="box"><small class="leg">Fjala e ditës</small><div class="wd" id="wd"></div><p id="wm" style="margin:0"></p></div>
+<p style="margin-top:24px"><input id="srch" placeholder="Kërko fjalë…" aria-label="Kërko fjalë"></p><div id="dl"></div></div></section>
+<section id="loje"><div class="w"><h2>Lojëra</h2><p class="lead">Dy lojëra të shpejta për të mësuar fjalë të reja.</p>
+<div class="lj"><div class="box"><h3>Gjej çiftet</h3><div class="mem" id="mem"></div><p id="mm" class="leg">Lëvizje: 0</p><button class="btn" id="mr">Përzjej</button></div>
+<div class="box"><h3>Rregullo fjalën</h3><div class="sc" id="sc"></div><p id="sh" class="leg"></p><input id="si" style="width:100%;font:22px var(--b);padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)" autocomplete="off" aria-label="Përgjigjja" placeholder="Shkruaj fjalën…"><p id="sm" class="leg">Pikë: 0</p><button class="btn g" id="sk">Fjalë tjetër</button></div></div></div></section>
+<footer><h2>Gjuha është shtëpia</h2><p>Bëje çdo ditë më të bukur: lexo, shkruaj dhe fol shqip.</p><div class="fin">Shkolla Tahir Sinani</div></footer>
+<button class="tg" id="tg" aria-label="Ndrysho temën">◐</button>
+
+<script>
+const $=s=>document.querySelector(s);
+const ev=[
+["1462","Formula e Pagëzimit","Kryepeshkopi Pal Engjëlli shkruan tri rreshta shqip brenda një teksti latinisht. Është dokumenti më i hershëm i njohur i shqipes së shkruar.","#cf1f2e"],
+["1555","“Meshari” i Gjon Buzukut","Libri i parë i shtypur në shqip, një përkthim i meshës katolike. Ruan shqipen e shekullit XVI me një alfabet të përshtatur nga latinishtja.","#e0a526"],
+["1635","Fjalori i Frang Bardhit","Fjalori latinisht–shqip i Bardhit dhe, më pas, vepra e Pjetër Bogdanit “Çeta e profetëve” (1685) e zgjerojnë shkrimin shqip.","#2a7ba0"],
+["1844","Veqilharxhi dhe alfabeti i vet","Naum Veqilharxhi boton një abetare me një alfabet të ri prej 33 shkronjash, për ta bërë shqipen të lexueshme për të gjithë.","#cf1f2e"],
+["1879","Shoqëria e Stambollit","Sami Frashëri dhe shokët themelojnë Shoqërinë për Shtypjen e Shkronjave Shqipe dhe hartojnë “Alfabetin e Stambollit”.","#e0a526"],
+["1908","Kongresi i Manastirit","Mbahet në nëntor. Zgjidhet alfabeti latin si shkrimi i përbashkët i shqipes. Ai përdoret edhe sot, me pak ndryshime.","#2a7ba0"],
+["1972","Kongresi i Drejtshkrimit","Në Tiranë miratohet drejtshkrimi i njësuar dhe shqipja letrare standarde, mbështetur kryesisht te toskërishtja.","#cf1f2e"],
+["Sot","Rreth 7 milionë folës","Shqipja flitet në Shqipëri, Kosovë, Maqedoninë e Veriut, Mal të Zi, Itali, Greqi dhe në diasporë nëpër botë.","#e0a526"]];
+const tl=$('#tl');ev.forEach(([y,t,p,c])=>{const d=document.createElement('div');d.className='ev';
+d.innerHTML=`<time>${y}</time><div><h3>${t}</h3><p>${p}</p></div><svg viewBox="0 0 600 70" role="img" aria-label="Ilustrim i shkronjave"><rect width="600" height="70" fill="${c}" opacity=".16"/><text x="14" y="52" font-family="Georgia,serif" font-size="46" font-weight="700" fill="${c}" opacity=".9">${'A B Ç D Ë Gj Sh Xh Zh Rr'.split(' ').sort(()=>Math.random()-.5).join(' ')}</text></svg>`;tl.appendChild(d)});
+// alphabet
+const L="A B C Ç D Dh E Ë F G Gj H I J K L Ll M N Nj O P Q R Rr S Sh T Th U V X Xh Y Z Zh".split(' ');
+const V="A E Ë I O U Y".split(' '),SP=["Ç","Ë","Dh","Gj","Ll","Nj","Rr","Sh","Th","Xh","Zh"];
+const ex={A:"ari",B:"bukë",C:"cung",Ç:"çaj",D:"dritë",Dh:"dhelpër",E:"engjëll",Ë:"ëndërr",F:"fjalë",G:"gur",Gj:"gjuhë",H:"hënë",I:"ishull",J:"jetë",K:"kala",L:"lule",Ll:"llampë",M:"mal",N:"natë",Nj:"njeri",O:"oqean",P:"pëllumb",Q:"qiell",R:"re",Rr:"rrugë",S:"shpirt",Sh:"shqip",T:"tokë",Th:"thikë",U:"ujë",V:"vetëtimë",X:"xixë",Xh:"xhiro",Y:"yll",Z:"zjarr",Zh:"zhurmë"};
+const al=$('#al');L.forEach(l=>{const b=document.createElement('button');b.textContent=l;if(V.includes(l))b.className='v';if(SP.includes(l))b.className+=' sp';
+b.onclick=()=>{$('#alinfo').innerHTML=`<b style="font:800 34px var(--d);color:var(--red)">${l}${l.toLowerCase()}</b> &nbsp; si te <i>${ex[l]}</i>`;};al.appendChild(b)});
+// hero
+$('#e').onclick=()=>{$('#alfabeti').scrollIntoView()};
+document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;let i=0;const s=Math.max(1,Math.ceil(n/60));const t=setInterval(()=>{i=Math.min(n,i+s);el.textContent=i;if(i>=n)clearInterval(t)},25)});
+// dialects
+const dw=[["Unë punoj","Unë punoj","Fjalia “unë punoj”"],["Bukë","Bukë","bukë"]];
+const dd=[["Të them","ta thom","Ta them (po)"]]; 
+const pairs=[["Me punue","Për të punuar","puna"],["Mrapa","Prapa","prapa"],["Ka","Ka","ka"]];
+const words=[["Të bëj","Me bë","Për të bërë"],["Drita","Gjuha","Gjuha"]];
+const T=[["Unë jam","Un jam","Unë jam"],["Fjala e fundit","Me u pa","Për t’u parë"],["Mirë","Mirë","Mirë"]];
+const P=[{n:"Të punosh",g:"me punue",t:"për të punuar"},{n:"Të shohësh",g:"me pa",t:"për të parë"},{n:"Zog",g:"zog",t:"zog"},{n:"Gjuhë",g:"gjuhë",t:"gjuhë"},{n:"Unë kam",g:"unë kam",t:"unë kam"},{n:"Të hash",g:"me hanger",t:"për të ngrënë"},{n:"Të fle",g:"me fjetë",t:"për të fjetur"}];
+const dt=$('#dtab');P.forEach((p,i)=>{if(p.g===p.t)return;const b=document.createElement('button');b.textContent=p.n;b.setAttribute('aria-pressed',i==0);b.onclick=()=>{dt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false));b.setAttribute('aria-pressed',true);$('#dg').textContent=p.g;$('#dt').textContent=p.t};dt.appendChild(b);if(i==0)b.click()});
+// bars
+const bs=[["Trashëgimia e vjetër",45],["Latinishtja",30],["Sllavishtja",12],["Greqishtja",8],["Turqishtja",5]];
+bs.forEach(([n,v])=>{const d=document.createElement('div');d.className='bar';d.innerHTML=`<span>${n}</span><span style="background:var(--line);border-radius:99px;display:block"><i data-w="${v*2}"></i></span><em>${v}%</em>`;$('#bars').appendChild(d)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');io.disconnect()}}));io.observe($('#bars'));
+const pv=["Gjuha shqipe është shpirti i kombit.","Fjala e mirë hap dyer të mbyllura.","Ku ka dashuri, ka edhe shpresë.","Gjuha s’ka kocka, por thyen kocka."];let pi=0;
+function spv(){$('#pv').textContent=pv[pi++%pv.length]}spv();setInterval(spv,5000);
+// quiz
+const Q=[["Cili është dokumenti më i hershëm i njohur në shqip?",["Meshari","Formula e Pagëzimit","Fjalori i Bardhit","Çeta e profetëve"],1,"Formula e Pagëzimit u shkrua në vitin 1462."],
+["Kush shkroi “Meshari”, libri i parë i shtypur në shqip?",["Gjon Buzuku","Naum Veqilharxhi","Sami Frashëri","Pjetër Bogdani"],0,"Gjon Buzuku e botoi në vitin 1555."],
+["Sa shkronja ka alfabeti shqip?",["28","32","36","40"],2,"Ka 36 shkronja, 7 zanore dhe 29 bashkëtingëllore."],
+["Në cilin vit u zgjodh alfabeti latin në Kongresin e Manastirit?",["1879","1908","1912","1972"],1,"Kongresi u mbajt në nëntor 1908."],
+["Cili lum ndan përafërsisht gegërishten nga toskërishtja?",["Drini","Vjosa","Shkumbini","Buna"],2,"Shkumbini është kufiri tradicional i dialekteve."],
+["Cilat dy shkronja janë vetëm të shqipes (mes shumë të tjerave) me shenja të veçanta?",["Ë dhe Ç","W dhe Q","K dhe J","Y dhe V"],0,"Ë dhe Ç kanë shenja të veçanta që s’i kanë shumë gjuhë."],
+["Në çfarë viti u miratua drejtshkrimi i njësuar në Tiranë?",["1908","1944","1972","1990"],2,"Kongresi i Drejtshkrimit u mbajt në nëntor 1972."],
+["Shqipja në cilën familje gjuhësh bën pjesë?",["Sllave","Romane","Indoevropiane","Turke"],2,"Shqipja është një degë më vete e indoevropianes."]];
+let qi=0,sc=0,ans=false;
+function rq(){const b=$('#quiz');if(qi>=Q.length){const m=sc>=7?"Je i/e shkëlqyer!":sc>=4?"Mirë, por ka ç’të mësosh.":"Rifillo dhe lexo udhëtimin përsëri.";b.innerHTML=`<div class="q">Rezultati: ${sc} nga ${Q.length}</div><p>${m}</p><button class="btn" id="rs">Luaj përsëri</button>`;$('#rs').onclick=()=>{qi=0;sc=0;rq()};return}
+const [q,o,c,w]=Q[qi];ans=false;b.innerHTML=`<div class="pg"><i style="width:${qi/Q.length*100}%"></i></div><div class="q">${q}</div>`+o.map((x,i)=>`<button class="opt" data-i="${i}">${x}</button>`).join('')+`<div id="why"></div><button class="btn" id="nq" hidden>Vazhdo</button>`;
+b.querySelectorAll('.opt').forEach(x=>x.onclick=()=>{if(ans)return;ans=true;const i=+x.dataset.i;if(i==c){sc++;x.classList.add('ok');$('#why').textContent='Saktë! '+w}else{x.classList.add('no');b.querySelectorAll('.opt')[c].classList.add('ok');$('#why').textContent='Jo ende. '+w}$('#nq').hidden=false});
+$('#nq').onclick=()=>{qi++;rq()}}rq();
+// typing
+const S=["Gjuha shqipe është shtëpia e shpirtit tonë.","Çdo ditë mësoj një fjalë të re.","Dielli lind mbi malet e larta të Shqipërisë.","Një fjalë e ëmbël çel zemrën e njeriut.","Rruga e gjatë fillon me një hap të vogël."];
+let si=0,t0=0,tt;
+function ts(){const s=S[si];$('#txt').innerHTML=[...s].map((c,i)=>`<span>${c}</span>`).join('');$('#inp').value='';t0=0;clearInterval(tt);$('#wpm').textContent=0;$('#acc').textContent='100%';$('#tm').textContent='0s';up()}
+function up(){const s=S[si],v=$('#inp').value,sp=$('#txt').children;let er=0;for(let i=0;i<s.length;i++){sp[i].className=i<v.length?(v[i]===s[i]?'c':'x'):(i==v.length?'cur':'');if(i<v.length&&v[i]!==s[i])er++}
+if(v.length&&!t0){t0=Date.now();tt=setInterval(()=>{$('#tm').textContent=Math.round((Date.now()-t0)/1000)+'s'},500)}
+const m=Math.max((Date.now()-t0)/60000,1/600);if(t0){$('#wpm').textContent=Math.round(v.length/5/m);$('#acc').textContent=Math.round(100*(v.length-er)/Math.max(v.length,1))+'%'}
+if(v.length>=s.length){clearInterval(tt);$('#inp').blur()}}
+$('#inp').oninput=up;$('#nx').onclick=()=>{si=(si+1)%S.length;ts();$('#inp').focus()};
+['ë','ç','Ë','Ç'].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-label','Shto '+c);b.onclick=()=>{const i=$('#inp');i.value+=c;up();i.focus()};$('#kb').appendChild(b)});
+ts();
+// njerezit
+const PP=[["G","Gjon Buzuku","Autori i “Mesharit” (1555), libri i parë i shtypur në shqip."],["P","Pjetër Bogdani","Shkroi “Çeta e profetëve” (1685), një nga veprat e mëdha të letërsisë së vjetër."],["N","Naum Veqilharxhi","1797–1846. Hartoi abetaren e parë me alfabet të vetin dhe e bëri shkrimin shqip çështje kombëtare."],["S","Sami Frashëri","1850–1904. Ishte një nga themeluesit e Shoqërisë së Stambollit dhe i alfabetit të saj."],["N","Naim Frashëri","1846–1900. Poeti që e ngriti shqipen në nivel të lartë poetik dhe shkroi libra për shkollat."],["K","Konstandin Kristoforidhi","Përktheu Dhiatën e Re dhe veprat fetare në shqip dhe punoi për fjalorin e gjuhës."]];
+PP.forEach(([a,n,t])=>{const d=document.createElement('div');d.innerHTML=`<div class="av">${a}</div><b>${n}</b><p>${t}</p>`;$('#pp').appendChild(d)});
+// fjalori
+const DW=[["dritë","ajo që na lejon të shohim; edhe dijen e mirësinë"],["gjuhë","organi në gojë; edhe sistemi i fjalëve të një populli"],["shqip","gjuha e shqiptarëve; edhe mënyra e të folurit"],["mik","njeriu që e do dhe të do; ai që e priten në shtëpi"],["besë","fjala e dhënë që mbahet; besnikëria"],["nder","respekti dhe dinjiteti i njeriut"],["ëndërr","ajo që shohim kur flemë; edhe synimi i madh"],["mal","lartësi e madhe e tokës"],["det","masë e madhe uji të kripur"],["zemër","organi që pompon gjakun; edhe vendi i ndjenjave"],["mësues","ai që jep dituri në shkollë"],["shkollë","vendi ku nxënësit mësojnë"],["libër","fletë të shtypura që lidhen së bashku"],["dritare","hapja në mur për dritë e ajër"],["pranverë","stina pas dimrit"],["fjalë","njësia e gjuhës që ka kuptim"]];
+const wd=DW[new Date().getDate()%DW.length];$('#wd').textContent=wd[0];$('#wm').textContent=wd[1];
+function rd(q){const r=DW.filter(x=>x[0].includes(q.toLowerCase())||x[1].includes(q.toLowerCase()));$('#dl').innerHTML=r.length?r.map(x=>`<div><b>${x[0]}</b> — ${x[1]}</div>`).join(''):'<p>Nuk u gjet asgjë. Provo një fjalë tjetër.</p>'}
+rd('');$('#srch').oninput=e=>rd(e.target.value.trim());
+// memory
+const MP=[["ujë","💧"],["zjarr","🔥"],["diell","☀️"],["hënë","🌙"],["mal","⛰️"],["zog","🐦"]];
+let mf=[],mc=0,lk=false;
+function mi(){const cs=[];MP.forEach(([w,e],i)=>{cs.push([i,w]);cs.push([i,e])});cs.sort(()=>Math.random()-.5);mc=0;mf=[];lk=false;$('#mm').textContent='Lëvizje: 0';const m=$('#mem');m.innerHTML='';
+cs.forEach(([id,t])=>{const b=document.createElement('button');b.textContent='?';b.setAttribute('aria-label','Kartë');b.onclick=()=>{if(lk||b.classList.contains('f')||b.classList.contains('m'))return;b.textContent=t;b.classList.add('f');mf.push([b,id]);if(mf.length==2){mc++;$('#mm').textContent='Lëvizje: '+mc;const[[a,i],[c,j]]=mf;mf=[];if(i==j){a.className='m';c.className='m';if(m.querySelectorAll('.m').length==12)$('#mm').textContent='Bravo! E mbarove me '+mc+' lëvizje.'}else{lk=true;setTimeout(()=>{a.className='';c.className='';a.textContent='?';c.textContent='?';lk=false},800)}}};m.appendChild(b)})}
+$('#mr').onclick=mi;mi();
+// scramble
+const SW=[["gjuhë","Ajo që e flasim"],["shqip","Emri i gjuhës sonë"],["shkollë","Aty mësojmë"],["mësues","Ai që na mëson"],["dritare","Në mur, kalon drita"],["libër","E lexojmë çdo ditë"],["pranverë","Stina e luleve"],["fjalë","Bëhet nga shkronja"]];
+let sw=0,sp2=0,cur;
+function sn(){cur=SW[sw++%SW.length];let a=[...cur[0]];do{a.sort(()=>Math.random()-.5)}while(a.join('')==cur[0]);$('#sc').textContent=a.join(' ');$('#sh').textContent='Ndihmë: '+cur[1];$('#si').value=''}
+$('#si').oninput=e=>{if(e.target.value.trim().toLowerCase()==cur[0]){sp2++;$('#sm').textContent='Saktë! Pikë: '+sp2;setTimeout(sn,700)}};$('#sk').onclick=sn;sn();
+// theme
+$('#tg').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+</script>
+</body>
+</html>
